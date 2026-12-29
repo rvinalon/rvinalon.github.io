@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { site } from '../../config/site';
+import { getPublishedWriting, formatDate, pillarLabels } from '../../lib/content';
+
+const entries = await getPublishedWriting();
+---
+
+<BaseLayout
+  title="Writing"
+  description="Articles on BIAN, architecture decisions, and AI engineering."
+>
+  <section class="section">
+    <p class="eyebrow">Writing</p>
+    <h1>Architecture, explained.</h1>
+    <p class="lede">
+      Short, diagram-led articles on banking architecture, BIAN, and building
+      software in the age of AI.
+    </p>
+    {
+      entries.length > 0 ? (
+        <ul class="card-grid">
+          {entries.map((entry) => (
+            <EntryCard
+              href={`/writing/${entry.id}/`}
+              title={entry.data.title}
+              description={entry.data.description}
+              meta={`${pillarLabels[entry.data.pillar]} · ${formatDate(entry.data.publishedAt)}`}
+            />
+          ))}
+        </ul>
+      ) : (
+        <p class="prose muted">
+          The first articles are in review and will appear here once approved.
+          Follow along on{' '}
+          <a href={site.links.linkedin} rel="me noopener">
+            LinkedIn
+          </a>{' '}
+          or subscribe via <a href={site.links.rss}>RSS</a>.
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>

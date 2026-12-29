@@ -1,0 +1,39 @@
+---
+title: 'BIAN is not just a list of banking APIs'
+description: 'Part 1: BIAN starts with capability boundaries and service domains. The APIs are the last step, not the first.'
+part: 1
+publishedAt: 2027-01-07
+draft: true
+diagramAlt: 'Three boxes connected by arrows: boundaries, then service domains, then APIs.'
+---
+
+import BianBoundariesDiagram from '../../components/BianBoundariesDiagram.astro';
+
+{/*
+  DRAFT — BIAN, simply Part 1, seeded from the launch plan. Exact wording
+  is NOT approved by Towambii yet. Do not set draft: false until reviewed
+  and approved in a pull request.
+*/}
+
+Ask most engineers what BIAN is and you will hear about APIs: a big catalogue
+of standard banking service operations.
+
+That catalogue is real, but it is the last step of the model, not the first.
+BIAN starts with a harder question: where are the boundaries?
+
+<BianBoundariesDiagram />
+
+In plain text, the diagram says: first decide the capability boundaries —
+what belongs together. Then name each boundary as a service domain with one
+clear responsibility. Only then expose each domain through standard APIs.
+
+Why the order matters:
+
+- APIs designed before boundaries freeze yesterday's org chart into code.
+- A named service domain gives teams a shared word for "this part of the
+  bank" — in design reviews, not just in code.
+- Integration gets easier when every system knows which domain owns which
+  capability.
+
+Next in this series: how to read one service domain without drowning in the
+full BIAN model.

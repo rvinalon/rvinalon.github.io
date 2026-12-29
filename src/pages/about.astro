@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${site.name}: a Solution Architect in Stockholm writing about banking architecture, BIAN, architecture decisions, and AI engineering.`}
+>
+  <section class="section prose">
+    <p class="eyebrow">About</p>
+    <h1>{site.name}</h1>
+    <p class="lede">
+      I am a Solution Architect in Stockholm, working in banking architecture.
+    </p>
+    <p>
+      This site is where I think in public about the parts of the job that are
+      hard to see from the outside: how banking capabilities are divided into
+      service domains, how BIAN gives those boundaries a shared language, and
+      how architecture decisions hold up when AI starts generating the code
+      inside them.
+    </p>
+    <h2>What to expect</h2>
+    <ul>
+      <li>
+        <strong>BIAN, simply</strong> — a short, ordered series that starts
+        with boundaries and service domains before it ever reaches APIs.
+      </li>
+      <li>
+        <strong>Architecture decisions</strong> — the trade-offs, stated
+        plainly, with the diagram I would draw on a whiteboard.
+      </li>
+      <li>
+        <strong>AI engineering</strong> — what changes, and what stubbornly
+        does not, when agents help build production software.
+      </li>
+    </ul>
+    <p>
+      Everything here is generic and educational. It is not employer or client
+      material, and the views are my own.
+    </p>
+    <h2>Contact</h2>
+    <p>
+      The best way to reach me is{' '}
+      <a href={site.links.linkedin} rel="me noopener">LinkedIn</a>. Code and
+      experiments live on{' '}
+      <a href={site.links.github} rel="me noopener">GitHub</a>.
+    </p>
+  </section>
+</BaseLayout>

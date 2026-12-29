@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import BianBoundariesDiagram from '../../components/BianBoundariesDiagram.astro';
+import { getPublishedBianLessons } from '../../lib/content';
+
+const lessons = await getPublishedBianLessons();
+---
+
+<BaseLayout
+  title="BIAN, simply"
+  description="A short, ordered series on BIAN: boundaries first, then service domains, then APIs."
+>
+  <section class="section">
+    <p class="eyebrow">Series</p>
+    <h1>BIAN, simply</h1>
+    <p class="lede">
+      BIAN can look like a giant catalogue of banking APIs. This series reads
+      it the other way around: boundaries first, service domains second, APIs
+      last — one small lesson at a time, in order.
+    </p>
+    <p class="prose">
+      A service domain is a named boundary around one banking capability, with
+      one clear responsibility. Once the boundaries are right, the APIs that
+      expose each domain mostly design themselves. That is the thread running
+      through every part of this series.
+    </p>
+    <BianBoundariesDiagram />
+    <h2>Lessons</h2>
+    {
+      lessons.length > 0 ? (
+        <ol class="card-grid">
+          {lessons.map((lesson) => (
+            <EntryCard
+              href={`/bian/${lesson.id}/`}
+              title={lesson.data.title}
+              description={lesson.data.description}
+              meta={`Part ${lesson.data.part}`}
+            />
+          ))}
+        </ol>
+      ) : (
+        <p class="prose muted">
+          Part 1 — “BIAN is not just a list of banking APIs” — is being written
+          now and will appear here once approved.
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>

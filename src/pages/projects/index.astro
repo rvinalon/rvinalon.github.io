@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config/site';
+import { getPublishedProjects } from '../../lib/content';
+
+const projects = await getPublishedProjects();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Build-in-public projects on architecture tooling, integration patterns, and AI engineering."
+>
+  <section class="section">
+    <p class="eyebrow">Projects</p>
+    <h1>Built to learn, shared to teach.</h1>
+    <p class="lede">
+      Small, finished-enough builds that explore architecture and AI
+      engineering ideas — each one written up with the problem, the design,
+      and what it taught me.
+    </p>
+    {
+      projects.length > 0 ? (
+        <ul class="card-grid">
+          {projects.map((project) => (
+            <li class="card">
+              <p class="eyebrow">{project.data.status}</p>
+              <h3>{project.data.title}</h3>
+              <p class="muted">{project.data.description}</p>
+              {project.data.tags.length > 0 && (
+                <ul class="tag-list" aria-label="Tags">
+                  {project.data.tags.map((tag) => (
+                    <li class="tag">{tag}</li>
+                  ))}
+                </ul>
+              )}
+              {(project.data.repoUrl || project.data.demoUrl) && (
+                <p class="small project-links">
+                  {project.data.repoUrl && (
+                    <a href={project.data.repoUrl} rel="noopener">
+                      Repository
+                    </a>
+                  )}
+                  {project.data.demoUrl && (
+                    <a href={project.data.demoUrl} rel="noopener">
+                      Live demo
+                    </a>
+                  )}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="prose muted">
+          Project write-ups are in review and will appear here once approved.
+          Experiments land first on{' '}
+          <a href={site.links.github} rel="me noopener">
+            GitHub
+          </a>
+          .
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .project-links {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+/**
+ * Inline SVG diagram: boundaries → service domains → APIs.
+ * Accessible: role="img" with <title>/<desc>, plus a visible caption and
+ * nearby prose on the page that carries the same meaning in text.
+ */
+interface Props {
+  caption?: string;
+}
+const {
+  caption = 'BIAN starts with capability boundaries. Service domains make those boundaries concrete, and APIs expose each domain to the rest of the bank.',
+} = Astro.props;
+---
+
+<figure class="diagram-card">
+  <svg
+    viewBox="0 0 720 220"
+    role="img"
+    aria-labelledby="bian-diagram-title bian-diagram-desc"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title id="bian-diagram-title">
+      From boundaries to service domains to APIs
+    </title>
+    <desc id="bian-diagram-desc">
+      Three boxes connected by arrows. First, capability boundaries: deciding
+      what belongs together. Second, BIAN service domains: each boundary
+      becomes a named domain with a clear responsibility. Third, APIs: each
+      service domain exposes standard service operations that other systems
+      can call.
+    </desc>
+    <defs>
+      <marker
+        id="bian-arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M 0 0 L 10 5 L 0 10 z" class="arrow-head"></path>
+      </marker>
+    </defs>
+
+    <g class="box">
+      <rect x="8" y="48" width="200" height="112" rx="12"></rect>
+      <text x="108" y="92" text-anchor="middle" class="box-title">
+        Boundaries
+      </text>
+      <text x="108" y="118" text-anchor="middle" class="box-sub">
+        What belongs
+      </text>
+      <text x="108" y="140" text-anchor="middle" class="box-sub">
+        together?
+      </text>
+    </g>
+
+    <line
+      x1="216"
+      y1="104"
+      x2="252"
+      y2="104"
+      class="arrow"
+      marker-end="url(#bian-arrow)"></line>
+
+    <g class="box accent">
+      <rect x="260" y="48" width="200" height="112" rx="12"></rect>
+      <text x="360" y="92" text-anchor="middle" class="box-title">
+        Service domains
+      </text>
+      <text x="360" y="118" text-anchor="middle" class="box-sub">
+        One clear
+      </text>
+      <text x="360" y="140" text-anchor="middle" class="box-sub">
+        responsibility each
+      </text>
+    </g>
+
+    <line
+      x1="468"
+      y1="104"
+      x2="504"
+      y2="104"
+      class="arrow"
+      marker-end="url(#bian-arrow)"></line>
+
+    <g class="box">
+      <rect x="512" y="48" width="200" height="112" rx="12"></rect>
+      <text x="612" y="92" text-anchor="middle" class="box-title">APIs</text>
+      <text x="612" y="118" text-anchor="middle" class="box-sub">
+        Standard service
+      </text>
+      <text x="612" y="140" text-anchor="middle" class="box-sub">
+        operations
+      </text>
+    </g>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+  }
+  .box rect {
+    fill: var(--surface);
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+  .box.accent rect {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+  }
+  .box-title {
+    fill: var(--ink);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .box-sub {
+    fill: var(--muted);
+    font-size: 16px;
+  }
+  .arrow {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+  }
+  .arrow-head {
+    fill: var(--accent);
+  }
+</style>
