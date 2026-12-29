@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryCard from '../components/EntryCard.astro';
+import BianBoundariesDiagram from '../components/BianBoundariesDiagram.astro';
+import { site, pillars } from '../config/site';
+import { getPublishedWriting, formatDate, pillarLabels } from '../lib/content';
+
+const latest = (await getPublishedWriting()).slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="section hero">
+    <p class="eyebrow">{site.role}</p>
+    <h1>Banking architecture, BIAN, and AI engineering — made clear.</h1>
+    <p class="lede">
+      I write about how banking systems are structured, how BIAN helps draw
+      the boundaries, and how architecture decisions change when AI agents
+      start writing the code. Diagrams first, jargon last.
+    </p>
+    <div class="button-row">
+      <a class="button" href="/bian/">Start with BIAN, simply</a>
+      <a class="button secondary" href="/writing/">Read the writing</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pillars-heading">
+    <h2 id="pillars-heading">What I write about</h2>
+    <ul class="card-grid">
+      {
+        pillars.map((pillar) => (
+          <EntryCard
+            href={pillar.href}
+            title={pillar.label}
+            description={pillar.summary}
+          />
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="diagram-heading">
+    <h2 id="diagram-heading">The idea behind the BIAN series</h2>
+    <p class="prose">
+      Most people meet BIAN as a catalogue of APIs. The more useful starting
+      point is the boundary: decide what belongs together, give that boundary
+      a name and one clear responsibility as a service domain, and only then
+      expose it through standard APIs. The series builds up from there, one
+      small lesson at a time.
+    </p>
+    <BianBoundariesDiagram />
+  </section>
+
+  <section class="section" aria-labelledby="latest-heading">
+    <h2 id="latest-heading">Latest writing</h2>
+    {
+      latest.length > 0 ? (
+        <ul class="card-grid">
+          {latest.map((entry) => (
+            <EntryCard
+              href={`/writing/${entry.id}/`}
+              title={entry.data.title}
+              description={entry.data.description}
+              meta={`${pillarLabels[entry.data.pillar]} · ${formatDate(entry.data.publishedAt)}`}
+            />
+          ))}
+        </ul>
+      ) : (
+        <p class="prose muted">
+          The first articles are being written now. In the meantime, the
+          conversation starts on{' '}
+          <a href={site.links.linkedin} rel="me noopener">
+            LinkedIn
+          </a>
+          , and the code lives on{' '}
+          <a href={site.links.github} rel="me noopener">
+            GitHub
+          </a>
+          .
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-top: var(--space-6);
+  }
+  .hero h1 {
+    max-width: 18ch;
+  }
+</style>

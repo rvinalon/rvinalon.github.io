@@ -1,0 +1,35 @@
+---
+title: 'AI makes code cheaper, not architecture decisions'
+description: 'When AI agents generate code quickly, the expensive part of software moves to boundaries, decisions, and verification.'
+publishedAt: 2027-01-12
+pillar: 'ai-engineering'
+tags: ['ai-engineering', 'architecture-decisions']
+draft: true
+featured: false
+---
+
+{/*
+  DRAFT — seed from the launch plan (architecture in the AI age post).
+  Exact wording is NOT approved by Towambii yet. Do not set draft: false
+  until reviewed and approved in a pull request.
+*/}
+
+AI makes writing code cheaper. It does not make architecture decisions
+cheaper — if anything, it makes them more expensive to get wrong, because
+more code now arrives faster inside whatever boundaries already exist.
+
+Three things I keep coming back to:
+
+- **Boundaries are the steering wheel.** An agent generates happily inside a
+  boundary. Whether the boundary is in the right place is still a human,
+  architectural decision.
+- **Decisions need to be written down.** Agents (and new teammates) can only
+  respect a decision they can read. A short decision record beats a long
+  meeting memory.
+- **Verification is the new bottleneck.** Generating a change is fast;
+  proving it is safe — tests, contracts, reviews — is where the time goes,
+  especially under regulation.
+
+The architect's job does not shrink in the age of AI. It moves: less drawing
+boxes after the fact, more setting the boundaries and guardrails that let
+both people and agents build safely.
